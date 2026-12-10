@@ -154,6 +154,16 @@
   }
   window.WebSocket = FilteredWebSocket;
 
+  // ---- keep focus in the text box after sending ----
+  // The site calls input.blur() right after a message is sent, so you have
+  // to click the box again. Cancel that one blur call during the submit.
+  document.addEventListener("submit", (ev) => {
+    const input = ev.target && ev.target.querySelector && ev.target.querySelector(".composer__input");
+    if (!input) return;
+    input.blur = () => {};
+    setTimeout(() => { delete input.blur; }, 0);
+  }, true);
+
   // ---- settings bridge (bridge.js runs in the extension's isolated world) ----
   function report() {
     window.postMessage({ source: "tscf-page", type: "skipped", code: lastSkipped }, location.origin);
