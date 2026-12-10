@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "TwoStrangers Country Filter",
+  "version": "1.0.0",
+  "description": "Automatically skips strangers on TwoStrangers whose country doesn't match your filter.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://twostrangers.pages.dev/*"],
+  "action": {
+    "default_title": "Country filter",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://twostrangers.pages.dev/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://twostrangers.pages.dev/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

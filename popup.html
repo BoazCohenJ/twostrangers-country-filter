@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Country filter</title>
+<style>
+  :root { --ink: #3b2b21; --paper: #fdf6e6; --line: #e6d9bd; --accent: #c4572e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 340px; font: 13px/1.4 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 15px; margin: 0; }
+  section { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .label { font-weight: 600; margin-bottom: 6px; }
+  label { cursor: pointer; }
+  .switch { position: relative; width: 38px; height: 22px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: #cbbd9f; border-radius: 22px; transition: .15s; }
+  .slider::before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .15s; }
+  .switch input:checked + .slider { background: var(--accent); }
+  .switch input:checked + .slider::before { transform: translateX(16px); }
+  #chips { display: flex; flex-wrap: wrap; gap: 4px; min-height: 22px; }
+  .chip { background: var(--ink); color: var(--paper); border: 0; border-radius: 999px; padding: 2px 8px; font: inherit; cursor: pointer; }
+  .chip:hover { background: var(--accent); }
+  .empty { color: #8a7a68; }
+  input[type=search] { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: #fff; }
+  #list { max-height: 210px; overflow-y: auto; margin-top: 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  #list label { display: flex; gap: 8px; padding: 4px 8px; align-items: center; }
+  #list label:hover { background: #f6eedb; }
+  .code { margin-left: auto; color: #8a7a68; font-size: 11px; }
+  footer { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; color: #8a7a68; }
+  .link { background: none; border: 0; color: var(--accent); cursor: pointer; font: inherit; padding: 0; }
+  .hint { color: #8a7a68; font-size: 12px; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>🌍 Country filter</h1>
+    <label class="switch" title="Turn the filter on or off">
+      <input type="checkbox" id="enabled" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section>
+    <div class="label">Mode</div>
+    <div class="row">
+      <label><input type="radio" name="mode" value="allow" /> Only talk to these</label>
+      <label><input type="radio" name="mode" value="block" /> Skip these</label>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Countries <span id="count" class="empty"></span></div>
+    <div id="chips"></div>
+    <div class="hint" id="modeHint"></div>
+  </section>
+
+  <section>
+    <input type="search" id="search" placeholder="Search countries…" autocomplete="off" />
+    <div id="list"></div>
+  </section>
+
+  <section>
+    <label><input type="checkbox" id="skipUnknown" /> Skip strangers whose country is unknown</label>
+  </section>
+
+  <footer>
+    <span id="stats">Skipped: 0</span>
+    <button class="link" id="reset">Reset counter</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
